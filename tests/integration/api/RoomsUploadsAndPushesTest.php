@@ -211,8 +211,7 @@ class RoomsUploadsAndPushesTest extends TestCase
         $this->assertInstanceOf(NoChannel::class, $this->app()->getContainer()->make(Channel::class), 'No flarum/realtime: NoChannel');
         $this->assertFalse($this->app()->getContainer()->make(Broadcaster::class)->available());
 
-        $channel = new class implements Channel
-        {
+        $channel = new class implements Channel {
             public array $triggered = [];
 
             public bool $fail = false;
