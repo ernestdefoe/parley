@@ -4,8 +4,8 @@ namespace Ernestdefoe\Parley\Api;
 
 use Ernestdefoe\Parley\Conversations;
 use Ernestdefoe\Parley\Gate;
-use Ernestdefoe\Parley\Inbox;
 use Ernestdefoe\Parley\Groups;
+use Ernestdefoe\Parley\Inbox;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;
@@ -17,7 +17,7 @@ use Psr\Http\Message\ServerRequestInterface;
  * PATCH  /conversations/{id}              — rename it
  * POST   /conversations/{id}/photo        — set its photo; DELETE to remove
  * POST   /conversations/{id}/members      — add people: userIds
- * DELETE /conversations/{id}/members/{u}  — remove someone, or leave
+ * DELETE /conversations/{id}/members/{u}  — remove someone, or leave.
  */
 class GroupsController extends Controller
 {

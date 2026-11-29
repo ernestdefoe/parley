@@ -2,9 +2,9 @@
 
 namespace Ernestdefoe\Parley\Api;
 
-use Ernestdefoe\Parley\Inbox;
 use Ernestdefoe\Parley\Gate;
 use Ernestdefoe\Parley\GroupPhotos;
+use Ernestdefoe\Parley\Inbox;
 use Ernestdefoe\Parley\RoomImages;
 use Ernestdefoe\Parley\Rooms;
 use Flarum\Foundation\ValidationException;

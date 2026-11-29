@@ -2,8 +2,8 @@
 
 namespace Ernestdefoe\Parley\Console;
 
-use Ernestdefoe\Parley\Rooms;
 use Ernestdefoe\Parley\MessageLinks;
+use Ernestdefoe\Parley\Rooms;
 use Flarum\Console\AbstractCommand;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Illuminate\Database\ConnectionInterface;

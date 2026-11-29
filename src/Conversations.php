@@ -210,7 +210,6 @@ class Conversations
         return $this->payloads($rows);
     }
 
-
     public function message(int $id): ?object
     {
         return $this->db->table('parley_messages')->find($id);

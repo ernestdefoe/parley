@@ -296,6 +296,7 @@ class Groups
 
         if ($pair) {
             $who = collect($joining)->first(fn (User $u) => in_array((int) $u->id, [(int) $pair->user_id, (int) $pair->blocked_id], true));
+
             throw new ValidationException(['userIds' => $this->translator->trans('ernestdefoe-parley.api.refusal.blocked_in_group', ['name' => $who ? $who->display_name : ''])]);
         }
     }

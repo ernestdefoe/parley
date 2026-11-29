@@ -3,8 +3,8 @@
 namespace Ernestdefoe\Parley\Api;
 
 use Ernestdefoe\Parley\Broadcaster;
-use Ernestdefoe\Parley\Inbox;
 use Ernestdefoe\Parley\Gate;
+use Ernestdefoe\Parley\Inbox;
 use Ernestdefoe\Parley\OnlineList;
 use Ernestdefoe\Parley\PresenceStore;
 use Ernestdefoe\Parley\Rooms;
