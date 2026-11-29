@@ -102,7 +102,7 @@ class RoomsUploadsAndPushesTest extends TestCase
                 ->withUploadedFiles(['image' => $this->file($this->bomb(), 'big.png')])
         );
         $this->assertSame(422, $logo->getStatusCode(), (string) $logo->getBody());
-        $this->assertStringContainsString('room_image_type', (string) $logo->getBody());
+        $this->assertSame($this->trans('room_image_type', ['max' => 5]), json_decode((string) $logo->getBody(), true)['errors'][0]['detail']);
 
         $group = json_decode((string) $this->send($this->request('POST', '/api/parley/groups', ['authenticatedAs' => 2, 'json' => ['userIds' => [3, 1], 'name' => 'Crew']]))->getBody(), true);
         $photo = $this->send(
@@ -263,5 +263,11 @@ class RoomsUploadsAndPushesTest extends TestCase
         $this->app()->getContainer()->instance(Channel::class, $channel);
         $sent = $this->send($this->request('POST', '/api/parley/conversations/1/messages', ['authenticatedAs' => 2, 'json' => ['body' => 'hello']]));
         $this->assertSame(200, $sent->getStatusCode(), (string) $sent->getBody());
+    }
+
+    /** A message as the forum renders it: the raw key on Flarum 2.0 (no strings loaded in tests), the English sentence on 2.x (default-language fallback). */
+    private function trans(string $key, array $params = []): string
+    {
+        return $this->app()->getContainer()->make('translator')->trans('ernestdefoe-parley.api.'.$key, $params);
     }
 }
