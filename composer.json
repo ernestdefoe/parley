@@ -27,7 +27,6 @@
     },
     "suggest": {
         "flarum/realtime": "Delivers messages, typing and read receipts instantly. Without it Parley polls every 5 seconds.",
-        "ernestdefoe/parley-calls": "Voice and video calls, screen share and picture-in-picture.",
         "flarum/tags": "Rooms tied to a tag, visible only to people who can see that tag, and the tag beside someone in the online list."
     },
     "autoload": {
@@ -54,8 +53,7 @@
                 "flarum/realtime",
                 "flarum/tags",
                 "ernestdefoe/group-messages",
-                "ramon/chat",
-                "ernestdefoe/parley-calls"
+                "ramon/chat"
             ]
         },
         "branch-alias": {
