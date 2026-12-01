@@ -53,7 +53,8 @@
                 "flarum/realtime",
                 "flarum/tags",
                 "ernestdefoe/group-messages",
-                "ramon/chat"
+                "ramon/chat",
+                "ernestdefoe/parley-calls"
             ]
         },
         "branch-alias": {
