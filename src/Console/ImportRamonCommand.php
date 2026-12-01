@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Parley\Console;
+namespace ErnestDefoe\Parley\Console;
 
-use Ernestdefoe\Parley\MessageLinks;
-use Ernestdefoe\Parley\Rooms;
+use ErnestDefoe\Parley\MessageLinks;
+use ErnestDefoe\Parley\Rooms;
 use Flarum\Console\AbstractCommand;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Illuminate\Database\ConnectionInterface;

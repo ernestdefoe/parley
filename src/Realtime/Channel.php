@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Parley\Realtime;
+namespace ErnestDefoe\Parley\Realtime;
 
 /**
  * Where Broadcaster's pushes go. Bound to NoChannel; extend.php binds

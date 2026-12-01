@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Parley\Api;
+namespace ErnestDefoe\Parley\Api;
 
-use Ernestdefoe\Parley\Broadcaster;
-use Ernestdefoe\Parley\Conversations;
-use Ernestdefoe\Parley\Gate;
-use Ernestdefoe\Parley\Groups;
-use Ernestdefoe\Parley\Images;
+use ErnestDefoe\Parley\Broadcaster;
+use ErnestDefoe\Parley\Conversations;
+use ErnestDefoe\Parley\Gate;
+use ErnestDefoe\Parley\Groups;
+use ErnestDefoe\Parley\Images;
 use Flarum\Api\Context;
 use Flarum\Api\Schema;
 use Flarum\Settings\SettingsRepositoryInterface;

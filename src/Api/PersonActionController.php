@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Parley\Api;
+namespace ErnestDefoe\Parley\Api;
 
-use Ernestdefoe\Parley\Gate;
-use Ernestdefoe\Parley\Relations;
+use ErnestDefoe\Parley\Gate;
+use ErnestDefoe\Parley\Relations;
 use Flarum\Http\Exception\RouteNotFoundException;
 use Flarum\User\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;

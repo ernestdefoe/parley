@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Parley;
+namespace ErnestDefoe\Parley;
 
-use Ernestdefoe\Parley\Job\PrunePresence;
+use ErnestDefoe\Parley\Job\PrunePresence;
 use Flarum\Discussion\Discussion;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;

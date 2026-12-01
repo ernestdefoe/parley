@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Parley\Console;
+namespace ErnestDefoe\Parley\Console;
 
-use Ernestdefoe\Parley\PresenceStore;
+use ErnestDefoe\Parley\PresenceStore;
 use Flarum\Console\AbstractCommand;
 
 /** Scheduled every ten minutes: see Job\PrunePresence. */

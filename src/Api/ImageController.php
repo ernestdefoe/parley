@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Parley\Api;
+namespace ErnestDefoe\Parley\Api;
 
-use Ernestdefoe\Parley\Conversations;
-use Ernestdefoe\Parley\Gate;
-use Ernestdefoe\Parley\Images;
+use ErnestDefoe\Parley\Conversations;
+use ErnestDefoe\Parley\Gate;
+use ErnestDefoe\Parley\Images;
 use Flarum\User\User;
 use GuzzleHttp\Psr7\LimitStream;
 use Illuminate\Database\Eloquent\ModelNotFoundException;

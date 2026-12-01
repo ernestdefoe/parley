@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Parley\Console;
+namespace ErnestDefoe\Parley\Console;
 
 use Carbon\Carbon;
-use Ernestdefoe\Parley\Conversations;
-use Ernestdefoe\Parley\GroupPhotos;
-use Ernestdefoe\Parley\MessageLinks;
+use ErnestDefoe\Parley\Conversations;
+use ErnestDefoe\Parley\GroupPhotos;
+use ErnestDefoe\Parley\MessageLinks;
 use Flarum\Console\AbstractCommand;
 use Flarum\Formatter\Formatter;
 use Flarum\Foundation\ValidationException;

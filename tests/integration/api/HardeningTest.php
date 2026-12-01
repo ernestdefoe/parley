@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Parley\Tests\integration\api;
+namespace ErnestDefoe\Parley\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Parley\Images;
-use Ernestdefoe\Parley\Relations;
+use ErnestDefoe\Parley\Images;
+use ErnestDefoe\Parley\Relations;
 use Flarum\Extend;
 use Flarum\Group\Group;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;

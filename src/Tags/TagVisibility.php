@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Parley\Tags;
+namespace ErnestDefoe\Parley\Tags;
 
 use Flarum\User\User;
 

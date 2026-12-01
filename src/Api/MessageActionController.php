@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Parley\Api;
+namespace ErnestDefoe\Parley\Api;
 
-use Ernestdefoe\Parley\Gate;
-use Ernestdefoe\Parley\MessageActions;
-use Ernestdefoe\Parley\Pins;
+use ErnestDefoe\Parley\Gate;
+use ErnestDefoe\Parley\MessageActions;
+use ErnestDefoe\Parley\Pins;
 use Flarum\User\User;
 use Psr\Http\Message\ServerRequestInterface;
 

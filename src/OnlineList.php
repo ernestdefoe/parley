@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Parley;
+namespace ErnestDefoe\Parley;
 
 use Carbon\Carbon;
-use Ernestdefoe\Parley\Tags\TagVisibility;
+use ErnestDefoe\Parley\Tags\TagVisibility;
 use Flarum\Discussion\Discussion;
 use Flarum\Http\SlugManager;
 use Flarum\User\User;

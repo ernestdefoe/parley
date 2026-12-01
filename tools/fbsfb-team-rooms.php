@@ -12,8 +12,8 @@
 $site = require getcwd().'/site.php';
 $app = $site->bootApp();
 $db = resolve(Illuminate\Database\ConnectionInterface::class);
-$rooms = resolve(Ernestdefoe\Parley\Rooms::class);
-$images = resolve(Ernestdefoe\Parley\RoomImages::class);
+$rooms = resolve(ErnestDefoe\Parley\Rooms::class);
+$images = resolve(ErnestDefoe\Parley\RoomImages::class);
 $createConferences = in_array('--create-conferences', $argv, true);
 
 // ESPN's conference ids, by FBSFB's conference tag names.

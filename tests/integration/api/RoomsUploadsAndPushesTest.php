@@ -1,16 +1,16 @@
 <?php
 
-namespace Ernestdefoe\Parley\Tests\integration\api;
+namespace ErnestDefoe\Parley\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Parley\Broadcaster;
-use Ernestdefoe\Parley\ImageBytes;
-use Ernestdefoe\Parley\Images;
-use Ernestdefoe\Parley\Job\PushRealtime;
-use Ernestdefoe\Parley\Realtime\Channel;
-use Ernestdefoe\Parley\Realtime\NoChannel;
-use Ernestdefoe\Parley\RoomRegistry;
-use Ernestdefoe\Parley\Rooms;
+use ErnestDefoe\Parley\Broadcaster;
+use ErnestDefoe\Parley\ImageBytes;
+use ErnestDefoe\Parley\Images;
+use ErnestDefoe\Parley\Job\PushRealtime;
+use ErnestDefoe\Parley\Realtime\Channel;
+use ErnestDefoe\Parley\Realtime\NoChannel;
+use ErnestDefoe\Parley\RoomRegistry;
+use ErnestDefoe\Parley\Rooms;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
 use Flarum\User\User;
@@ -200,7 +200,7 @@ class RoomsUploadsAndPushesTest extends TestCase
 
         // The migration's backfill, without its ALTER TABLE: MySQL would
         // commit the test's transaction at any DDL.
-        \Ernestdefoe\Parley\MessageLinks::backfill($db);
+        \ErnestDefoe\Parley\MessageLinks::backfill($db);
 
         $this->assertSame([1 => 1, 2 => 0, 3 => 1, 4 => 0], $db->table('parley_messages')->orderBy('id')->pluck('has_link', 'id')->map(fn ($v) => (int) $v)->all());
     }

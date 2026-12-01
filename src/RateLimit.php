@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Parley;
+namespace ErnestDefoe\Parley;
 
 use Flarum\Post\Exception\FloodingException;
 use Illuminate\Contracts\Cache\Repository as Cache;

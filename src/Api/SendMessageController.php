@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Parley\Api;
+namespace ErnestDefoe\Parley\Api;
 
-use Ernestdefoe\Parley\Conversations;
-use Ernestdefoe\Parley\Gate;
+use ErnestDefoe\Parley\Conversations;
+use ErnestDefoe\Parley\Gate;
 use Flarum\User\User;
 use Psr\Http\Message\ServerRequestInterface;
 

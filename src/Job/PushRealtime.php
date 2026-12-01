@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Parley\Job;
+namespace ErnestDefoe\Parley\Job;
 
-use Ernestdefoe\Parley\Realtime\Channel;
+use ErnestDefoe\Parley\Realtime\Channel;
 use Flarum\Queue\AbstractJob;
 use Psr\Log\LoggerInterface;
 use Throwable;

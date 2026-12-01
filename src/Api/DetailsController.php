@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Parley\Api;
+namespace ErnestDefoe\Parley\Api;
 
-use Ernestdefoe\Parley\Conversations;
-use Ernestdefoe\Parley\Gate;
-use Ernestdefoe\Parley\Groups;
-use Ernestdefoe\Parley\Pins;
-use Ernestdefoe\Parley\Rooms;
+use ErnestDefoe\Parley\Conversations;
+use ErnestDefoe\Parley\Gate;
+use ErnestDefoe\Parley\Groups;
+use ErnestDefoe\Parley\Pins;
+use ErnestDefoe\Parley\Rooms;
 use Flarum\User\User;
 use Illuminate\Database\ConnectionInterface;
 use Psr\Http\Message\ServerRequestInterface;

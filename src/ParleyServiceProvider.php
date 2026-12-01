@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Parley;
+namespace ErnestDefoe\Parley;
 
 use Flarum\Foundation\AbstractServiceProvider;
 
@@ -28,6 +28,12 @@ class ParleyServiceProvider extends AbstractServiceProvider
         // Realtime\RealtimeServiceProvider replaces this binding.
         if (! $this->container->bound(Realtime\Channel::class)) {
             $this->container->singleton(Realtime\Channel::class, Realtime\NoChannel::class);
+        }
+
+        // The namespace was Ernestdefoe\Parley\ (lower-case d) until this release: an extension that still
+        // resolves these by that spelling gets the same shared instance (container keys are case-sensitive).
+        foreach ([People::class, RoomRegistry::class, Tags\TagVisibility::class, Realtime\Channel::class] as $abstract) {
+            $this->container->alias($abstract, 'Ernestdefoe'.substr($abstract, 11)); // standards-ok: compat spelling
         }
     }
 }

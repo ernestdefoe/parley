@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Parley\Api;
+namespace ErnestDefoe\Parley\Api;
 
-use Ernestdefoe\Parley\Conversations;
-use Ernestdefoe\Parley\Gate;
-use Ernestdefoe\Parley\Images;
-use Ernestdefoe\Parley\RateLimit;
+use ErnestDefoe\Parley\Conversations;
+use ErnestDefoe\Parley\Gate;
+use ErnestDefoe\Parley\Images;
+use ErnestDefoe\Parley\RateLimit;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;

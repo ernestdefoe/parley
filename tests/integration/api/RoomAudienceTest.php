@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Parley\Tests\integration\api;
+namespace ErnestDefoe\Parley\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Parley\Rooms;
-use Ernestdefoe\Parley\Tags\TagVisibility;
+use ErnestDefoe\Parley\Rooms;
+use ErnestDefoe\Parley\Tags\TagVisibility;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
 use Flarum\User\User;

@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Parley\Tests\integration\console;
+namespace ErnestDefoe\Parley\Tests\integration\console;
 
 use Carbon\Carbon;
-use Ernestdefoe\Parley\Console\ImportRamonCommand;
+use ErnestDefoe\Parley\Console\ImportRamonCommand;
 use Flarum\Testing\integration\ConsoleTestCase;
 use Flarum\User\User;
 use Illuminate\Database\Schema\Blueprint;

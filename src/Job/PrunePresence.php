@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Parley\Job;
+namespace ErnestDefoe\Parley\Job;
 
-use Ernestdefoe\Parley\PresenceStore;
+use ErnestDefoe\Parley\PresenceStore;
 use Flarum\Queue\AbstractJob;
 
 /**

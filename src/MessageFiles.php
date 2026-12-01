@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Parley;
+namespace ErnestDefoe\Parley;
 
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Query\Builder;

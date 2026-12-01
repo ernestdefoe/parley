@@ -1,6 +1,6 @@
 <?php
 
-use Ernestdefoe\Parley\MessageLinks;
+use ErnestDefoe\Parley\MessageLinks;
 use Flarum\Database\Migration;
 use Illuminate\Database\Schema\Builder;
 

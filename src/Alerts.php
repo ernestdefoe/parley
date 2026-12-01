@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Parley;
+namespace ErnestDefoe\Parley;
 
 use Carbon\Carbon;
-use Ernestdefoe\Parley\Notification\NewMessageBlueprint;
-use Ernestdefoe\Parley\Notification\RoomMentionBlueprint;
+use ErnestDefoe\Parley\Notification\NewMessageBlueprint;
+use ErnestDefoe\Parley\Notification\RoomMentionBlueprint;
 use Flarum\Notification\Notification;
 use Flarum\Notification\NotificationSyncer;
 use Flarum\User\User;

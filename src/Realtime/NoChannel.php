@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Parley\Realtime;
+namespace ErnestDefoe\Parley\Realtime;
 
 /** flarum/realtime is not enabled: nothing is pushed, and the client polls. */
 class NoChannel implements Channel

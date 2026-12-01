@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Parley\Notification;
+namespace ErnestDefoe\Parley\Notification;
 
 use Flarum\Database\AbstractModel;
 use Flarum\Notification\AlertableInterface;

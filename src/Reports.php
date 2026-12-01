@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Parley;
+namespace ErnestDefoe\Parley;
 
 use Carbon\Carbon;
-use Ernestdefoe\Parley\Notification\ReportBlueprint;
+use ErnestDefoe\Parley\Notification\ReportBlueprint;
 use Flarum\Foundation\ValidationException;
 use Flarum\Group\Group;
 use Flarum\Locale\TranslatorInterface;

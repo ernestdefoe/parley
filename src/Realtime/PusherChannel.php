@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Parley\Realtime;
+namespace ErnestDefoe\Parley\Realtime;
 
 use Illuminate\Contracts\Container\Container;
 

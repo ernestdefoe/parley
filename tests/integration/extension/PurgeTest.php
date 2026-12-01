@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Parley\Tests\integration\extension;
+namespace ErnestDefoe\Parley\Tests\integration\extension;
 
 use Flarum\Extension\ExtensionManager;
 use Flarum\Testing\integration\TestCase;

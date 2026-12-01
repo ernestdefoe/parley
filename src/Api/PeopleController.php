@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Parley\Api;
+namespace ErnestDefoe\Parley\Api;
 
-use Ernestdefoe\Parley\Gate;
-use Ernestdefoe\Parley\People;
-use Ernestdefoe\Parley\PresenceStore;
-use Ernestdefoe\Parley\Relations;
+use ErnestDefoe\Parley\Gate;
+use ErnestDefoe\Parley\People;
+use ErnestDefoe\Parley\PresenceStore;
+use ErnestDefoe\Parley\Relations;
 use Flarum\User\User;
 use Illuminate\Database\ConnectionInterface;
 use Psr\Http\Message\ServerRequestInterface;

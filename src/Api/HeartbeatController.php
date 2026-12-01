@@ -1,13 +1,13 @@
 <?php
 
-namespace Ernestdefoe\Parley\Api;
+namespace ErnestDefoe\Parley\Api;
 
-use Ernestdefoe\Parley\Broadcaster;
-use Ernestdefoe\Parley\Gate;
-use Ernestdefoe\Parley\Inbox;
-use Ernestdefoe\Parley\OnlineList;
-use Ernestdefoe\Parley\PresenceStore;
-use Ernestdefoe\Parley\Rooms;
+use ErnestDefoe\Parley\Broadcaster;
+use ErnestDefoe\Parley\Gate;
+use ErnestDefoe\Parley\Inbox;
+use ErnestDefoe\Parley\OnlineList;
+use ErnestDefoe\Parley\PresenceStore;
+use ErnestDefoe\Parley\Rooms;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Psr\Http\Message\ServerRequestInterface;

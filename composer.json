@@ -32,12 +32,13 @@
     },
     "autoload": {
         "psr-4": {
-            "Ernestdefoe\\Parley\\": "src/"
-        }
+            "ErnestDefoe\\Parley\\": "src/"
+        },
+        "files": ["compat.php"]
     },
     "autoload-dev": {
         "psr-4": {
-            "Ernestdefoe\\Parley\\Tests\\": "tests/"
+            "ErnestDefoe\\Parley\\Tests\\": "tests/"
         }
     },
     "extra": {

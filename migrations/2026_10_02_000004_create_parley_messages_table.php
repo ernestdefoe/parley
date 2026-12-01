@@ -1,6 +1,6 @@
 <?php
 
-use Ernestdefoe\Parley\Images;
+use ErnestDefoe\Parley\Images;
 use Flarum\Database\Migration;
 use Illuminate\Container\Container;
 use Illuminate\Database\Schema\Blueprint;

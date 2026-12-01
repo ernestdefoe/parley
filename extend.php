@@ -1,16 +1,16 @@
 <?php
 
-use Ernestdefoe\Parley\Api;
-use Ernestdefoe\Parley\Console\ImportGroupMessagesCommand;
-use Ernestdefoe\Parley\Console\ImportRamonCommand;
-use Ernestdefoe\Parley\Console\PrunePresenceCommand;
-use Ernestdefoe\Parley\Notification\NewMessageBlueprint;
-use Ernestdefoe\Parley\Notification\ReportBlueprint;
-use Ernestdefoe\Parley\Notification\RoomMentionBlueprint;
-use Ernestdefoe\Parley\ParleyServiceProvider;
-use Ernestdefoe\Parley\Realtime\RealtimeServiceProvider;
-use Ernestdefoe\Parley\Tags\TagsServiceProvider;
-use Ernestdefoe\Parley\UploadsDisk;
+use ErnestDefoe\Parley\Api;
+use ErnestDefoe\Parley\Console\ImportGroupMessagesCommand;
+use ErnestDefoe\Parley\Console\ImportRamonCommand;
+use ErnestDefoe\Parley\Console\PrunePresenceCommand;
+use ErnestDefoe\Parley\Notification\NewMessageBlueprint;
+use ErnestDefoe\Parley\Notification\ReportBlueprint;
+use ErnestDefoe\Parley\Notification\RoomMentionBlueprint;
+use ErnestDefoe\Parley\ParleyServiceProvider;
+use ErnestDefoe\Parley\Realtime\RealtimeServiceProvider;
+use ErnestDefoe\Parley\Tags\TagsServiceProvider;
+use ErnestDefoe\Parley\UploadsDisk;
 use Flarum\Api\Resource\ForumResource;
 use Flarum\Extend;
 use Illuminate\Console\Scheduling\Event;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Parley;
+namespace ErnestDefoe\Parley;
 
 use Flarum\Foundation\Paths;
 use Flarum\Foundation\ValidationException;

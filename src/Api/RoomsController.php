@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Parley\Api;
+namespace ErnestDefoe\Parley\Api;
 
-use Ernestdefoe\Parley\Gate;
-use Ernestdefoe\Parley\GroupPhotos;
-use Ernestdefoe\Parley\Inbox;
-use Ernestdefoe\Parley\RoomImages;
-use Ernestdefoe\Parley\Rooms;
+use ErnestDefoe\Parley\Gate;
+use ErnestDefoe\Parley\GroupPhotos;
+use ErnestDefoe\Parley\Inbox;
+use ErnestDefoe\Parley\RoomImages;
+use ErnestDefoe\Parley\Rooms;
 use Flarum\Foundation\ValidationException;
 use Flarum\Http\Exception\RouteNotFoundException;
 use Flarum\Locale\TranslatorInterface;

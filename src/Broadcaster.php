@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Parley;
+namespace ErnestDefoe\Parley;
 
-use Ernestdefoe\Parley\Job\PushRealtime;
-use Ernestdefoe\Parley\Realtime\Channel;
+use ErnestDefoe\Parley\Job\PushRealtime;
+use ErnestDefoe\Parley\Realtime\Channel;
 use Illuminate\Contracts\Queue\Queue;
 
 /**
