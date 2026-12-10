@@ -5,3 +5,4 @@
 /phpstan.neon export-ignore
 /.styleci.yml export-ignore
 /CLAUDE.md export-ignore
+/.oss-scanner export-ignore
