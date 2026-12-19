@@ -101,7 +101,7 @@
 
 @media (min-width: 1200px) {
   body.Parley--docked {
-    .App { padding-right: 300px; }
+    .App { padding-inline-end: 300px; }
 
     /* 🚨 The docked list sits UNDER the header, never beside it: a header
        narrowed by 300px left the nav no room and core's OverflowingList drew
@@ -110,11 +110,11 @@
 
     /* 🚨 The composer bar, not the composer: `right` on .Composer slid it
        off the left edge instead of narrowing it. */
-    .App-composer { right: 300px; }
+    .App-composer { inset-inline-end: 300px; }
 
     /* Bespoke's back-to-top moves beside the list instead of under it.
        Over an open chat window it is faded out ([data-parley-covered]). */
-    #bespoke-totop, .Bespoke-toTop { right: 318px; }
+    #bespoke-totop, .Bespoke-toTop { inset-inline-end: 318px; }
   }
 }
 
@@ -149,7 +149,7 @@
 }
 .Parley .pl-dot {
   position: absolute;
-  right: -1px;
+  inset-inline-end: -1px;
   bottom: -1px;
   width: ~"calc(var(--s) * .3)";
   height: ~"calc(var(--s) * .3)";
@@ -174,8 +174,8 @@
   display: inline-block;
 
   .pl-av { position: absolute; border: 2px solid var(--pl-surface); }
-  .pl-stack-a { top: 0; left: 0; }
-  .pl-stack-b { right: 0; bottom: 0; }
+  .pl-stack-a { top: 0; inset-inline-start: 0; }
+  .pl-stack-b { inset-inline-end: 0; bottom: 0; }
 }
 
 /* ── Shared bits ───────────────────────────────────────────────────────── */
@@ -230,11 +230,11 @@
 .Parley .pl-rail {
   position: fixed;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
   width: var(--pl-rail);
   background: var(--pl-surface);
-  border-left: 1px solid var(--pl-line);
+  border-inline-start: 1px solid var(--pl-line);
   display: flex;
   flex-direction: column;
   z-index: 1001;
@@ -269,7 +269,8 @@
   font-size: 12px;
   color: var(--pl-muted);
   border-radius: 6px;
-  padding: 2px 6px 2px 0;
+  padding-block: 2px;
+  padding-inline: 0 6px;
 
   &:hover { color: var(--pl-fg); }
   i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
@@ -278,7 +279,7 @@
 .Parley .pl-menu {
   position: absolute;
   top: 58px;
-  left: 14px;
+  inset-inline-start: 14px;
   width: 220px;
   background: var(--pl-surface);
   border: 1px solid var(--pl-line);
@@ -294,7 +295,7 @@
     width: 100%;
     padding: 8px;
     border-radius: var(--pl-radius);
-    text-align: left;
+    text-align: start;
 
     &:hover, &:focus-visible { background: var(--pl-surface-2); }
   }
@@ -311,7 +312,8 @@
     background: var(--pl-surface-2);
     border: 0;
     border-radius: var(--pl-radius);
-    padding: 8px 10px 8px 32px;
+    padding-block: 8px;
+    padding-inline: 32px 10px;
     color: var(--pl-fg);
     font-size: 13px;
     line-height: 1.45;
@@ -322,7 +324,7 @@
   }
   .icon, svg {
     position: absolute;
-    left: 11px;
+    inset-inline-start: 11px;
     top: 50%;
     transform: translateY(-50%);
     color: var(--pl-faint);
@@ -345,6 +347,8 @@
   .pl-c { letter-spacing: 0; color: var(--pl-faint); }
   .icon { font-size: 9px; transition: transform .15s; }
   &[aria-expanded="false"] .icon { transform: rotate(-90deg); }
+  // A closed section's chevron points along the reading direction.
+  &[aria-expanded="false"]:dir(rtl) .icon { transform: rotate(90deg); }
 }
 .Parley .pl-person {
   display: flex;
@@ -450,7 +454,7 @@
   color: var(--pl-online);
   flex: none;
 }
-.Parley .pl-room.child { padding-left: 26px; }
+.Parley .pl-room.child { padding-inline-start: 26px; }
 .Parley .pl-room.child .pl-room-tile { --s: 30px !important; }
 .Parley .pl-expand {
   width: auto;
@@ -464,6 +468,7 @@
 
   .pl-c { color: var(--pl-faint); }
   .icon { transition: transform .15s; transform: rotate(-90deg); font-size: 9px; }
+  &:dir(rtl) .icon { transform: rotate(90deg); }
   &.open .icon { transform: none; }
 }
 .Parley .pl-room .pl-act { display: flex; align-items: center; gap: 0; }
@@ -474,7 +479,7 @@
   border-radius: 50%;
   background: var(--pl-online);
   display: inline-block;
-  margin-right: 5px;
+  margin-inline-end: 5px;
 }
 
 /* ── Docked mini windows ───────────────────────────────────────────────── */
@@ -489,7 +494,7 @@
 
 .Parley .pl-dock {
   position: fixed;
-  right: 16px;
+  inset-inline-end: 16px;
   /* Above a bar across the bottom of the screen: Mobile Tab, a composer. */
   bottom: var(--parley-bar, 0px);
   display: flex;
@@ -498,7 +503,7 @@
   z-index: 1002;
   pointer-events: none;
 }
-.Parley.docked .pl-dock { right: 316px; }
+.Parley.docked .pl-dock { inset-inline-end: 316px; }
 
 .Parley .pl-win {
   pointer-events: auto;
@@ -521,7 +526,8 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 8px 6px 8px 10px;
+  padding-block: 8px;
+  padding-inline: 10px 6px;
   border-bottom: 1px solid var(--pl-line);
   transition: background .3s;
   min-height: 52px;
@@ -560,7 +566,7 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  padding-left: 37px;
+  padding-inline-start: 37px;
   margin-top: -2px;
 
   .pl-ib { width: 30px; height: 30px; font-size: 14px; }
@@ -630,16 +636,18 @@
 .Parley .pl-author {
   font-size: 12px;
   color: var(--pl-muted);
-  margin: 8px 0 2px 40px;
+  margin-block: 8px 2px;
+  margin-inline: 40px 0;
   font-weight: 500;
 }
 .Parley .pl-author + .pl-row.gap { margin-top: 0; }
 .Parley .pl-forwarded {
   font-size: 11.5px;
   color: var(--pl-muted);
-  margin: 8px 0 2px 40px;
+  margin-block: 8px 2px;
+  margin-inline: 40px 0;
 
-  &.me { align-self: flex-end; margin-right: 4px; }
+  &.me { align-self: flex-end; margin-inline-end: 4px; }
   .icon { font-size: 10px; }
 }
 .Parley .pl-forwarded + .pl-row.gap { margin-top: 0; }
@@ -685,26 +693,34 @@
   background: var(--pl-accent);
   color: var(--pl-accent-fg);
 }
-.Parley .pl-row.them.first .pl-bub { border-bottom-left-radius: 5px; }
-.Parley .pl-row.them.mid .pl-bub { border-radius: 5px 18px 18px 5px; }
-.Parley .pl-row.them.last .pl-bub { border-top-left-radius: 5px; }
-.Parley .pl-row.me.first .pl-bub { border-bottom-right-radius: 5px; }
-.Parley .pl-row.me.mid .pl-bub { border-radius: 18px 5px 5px 18px; }
-.Parley .pl-row.me.last .pl-bub { border-top-right-radius: 5px; }
+.Parley .pl-row.them.first .pl-bub { border-end-start-radius: 5px; }
+.Parley .pl-row.them.mid .pl-bub { border-start-start-radius: 5px;
+ border-start-end-radius: 18px;
+ border-end-end-radius: 18px;
+ border-end-start-radius: 5px; }
+.Parley .pl-row.them.last .pl-bub { border-start-start-radius: 5px; }
+.Parley .pl-row.me.first .pl-bub { border-end-end-radius: 5px; }
+.Parley .pl-row.me.mid .pl-bub { border-start-start-radius: 18px;
+ border-start-end-radius: 5px;
+ border-end-end-radius: 5px;
+ border-end-start-radius: 18px; }
+.Parley .pl-row.me.last .pl-bub { border-start-end-radius: 5px; }
 
 .Parley .pl-time {
   font-size: 11px;
   color: var(--pl-faint);
-  margin: 3px 0 4px 40px;
+  margin-block: 3px 4px;
+  margin-inline: 40px 0;
 
-  &.me { align-self: flex-end; margin: 3px 4px 4px 0; }
+  &.me { align-self: flex-end; margin-block: 3px 4px;
+ margin-inline: 0 4px; }
   &.failed { color: var(--pl-busy); }
   .Button--link { padding: 0; font-size: 11px; color: var(--pl-accent); }
 }
 .Parley .pl-pinmark {
   position: absolute;
   top: -6px;
-  right: -4px;
+  inset-inline-end: -4px;
   width: 18px;
   height: 18px;
   border-radius: 50%;
@@ -718,9 +734,10 @@
 .Parley .pl-quote {
   display: flex;
   flex-direction: column;
-  border-left: 3px solid currentColor;
+  border-inline-start: 3px solid currentColor;
   opacity: .8;
-  padding: 1px 0 1px 8px;
+  padding-block: 1px;
+  padding-inline: 8px 0;
   margin-bottom: 5px;
   font-size: 12.5px;
   white-space: nowrap;
@@ -743,7 +760,8 @@
   img, video { max-width: 240px; max-height: 320px; width: auto; height: auto; display: block; border-radius: 14px; background: var(--pl-surface-2); }
   .pl-quote { line-height: 1.45; padding: 6px 10px; margin: 0; color: var(--pl-fg); }
 }
-.Parley .pl-bub.pl-voice { padding: 6px 12px 6px 6px; }
+.Parley .pl-bub.pl-voice { padding-block: 6px;
+ padding-inline: 6px 12px; }
 .Parley .pl-voice-player {
   display: flex;
   align-items: center;
@@ -771,13 +789,14 @@
     cursor: pointer;
     overflow: hidden;
 
-    i { position: absolute; left: 0; top: 0; bottom: 0; background: currentColor; display: block; }
+    i { position: absolute; inset-inline-start: 0; top: 0; bottom: 0; background: currentColor; display: block; }
   }
   .pl-wave:hover { opacity: .55; }
   .pl-voice-time { font-size: 12px; font-variant-numeric: tabular-nums; }
 }
 .Parley .pl-bub.pl-file {
-  padding: 8px 12px 8px 8px;
+  padding-block: 8px;
+  padding-inline: 8px 12px;
 
   a { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
   .pl-file-icon {
@@ -859,8 +878,8 @@
   .pl-rp { font-size: 13px; color: var(--pl-muted); }
   .pl-rp:hover { transform: none; }
 }
-.Parley .pl-row.them .pl-react-tray { left: 36px; }
-.Parley .pl-row.me .pl-react-tray { right: 0; }
+.Parley .pl-row.them .pl-react-tray { inset-inline-start: 36px; }
+.Parley .pl-row.me .pl-react-tray { inset-inline-end: 0; }
 /* Hover only where there is a pointer that hovers; on touch a long press
    opens it (MessageList.press), and the phone's own callout keeps out. */
 @media (hover: hover) {
@@ -882,7 +901,7 @@
   display: block;
   position: absolute;
   top: 34px;
-  right: 0;
+  inset-inline-end: 0;
   min-width: 170px;
   z-index: 4;
   margin: 0;
@@ -892,7 +911,7 @@
     width: 100% !important;
     height: auto !important;
     border-radius: 0 !important;
-    text-align: left;
+    text-align: start;
     padding: 8px 15px !important;
     font-size: 13.5px !important;
     color: var(--pl-fg);
@@ -911,7 +930,7 @@
   margin: 1px 2px 4px;
 
   .pl-av { font-size: 0; }
-  .pl-seen-more { font-size: 10px; color: var(--pl-muted); margin-left: 2px; }
+  .pl-seen-more { font-size: 10px; color: var(--pl-muted); margin-inline-start: 2px; }
 }
 .Parley .pl-typing {
   display: flex;
@@ -949,7 +968,7 @@
   width: 100%;
   padding: 8px 14px !important;
   border-bottom: 1px solid var(--pl-line) !important;
-  text-align: left;
+  text-align: start;
   color: var(--pl-accent) !important;
   font-size: 12.5px;
 
@@ -962,7 +981,8 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 8px 6px 14px;
+  padding-block: 6px;
+  padding-inline: 14px 8px;
   border-bottom: 1px solid var(--pl-line);
   color: var(--pl-muted);
 
@@ -984,7 +1004,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 8px 6px 16px;
+  padding-block: 6px;
+  padding-inline: 16px 8px;
   border-top: 1px solid var(--pl-line);
   font-size: 12.5px;
   color: var(--pl-muted);
@@ -1031,7 +1052,7 @@
   position: absolute;
   top: auto;
   bottom: 42px;
-  left: 0;
+  inset-inline-start: 0;
   min-width: 190px;
   margin: 0;
 
@@ -1041,7 +1062,7 @@
     align-items: center;
     width: 100%;
     padding: 8px 15px;
-    text-align: left;
+    text-align: start;
     color: var(--pl-fg);
 
     &:hover { background: var(--control-bg); }
@@ -1058,7 +1079,8 @@
     resize: none;
     min-height: 36px;
     max-height: 132px;
-    padding: 7px 38px 7px 14px;
+    padding-block: 7px;
+    padding-inline: 14px 38px;
     border-radius: 18px;
     line-height: 1.45;
     font-size: 14px;
@@ -1067,7 +1089,7 @@
   }
   .pl-emoji-btn {
     position: absolute;
-    right: 2px;
+    inset-inline-end: 2px;
     bottom: 1px;
     width: 34px;
     height: 34px;
@@ -1075,8 +1097,8 @@
 }
 .Parley .pl-progress {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   top: -1px;
   height: 3px;
   background: var(--pl-line);
@@ -1088,7 +1110,7 @@
   position: absolute;
   top: auto;
   bottom: ~"calc(100% + 4px)";
-  left: 46px;
+  inset-inline-start: 46px;
   min-width: 230px;
   margin: 0;
   z-index: 5;
@@ -1100,7 +1122,7 @@
     gap: 8px;
     width: 100%;
     padding: 6px 12px;
-    text-align: left;
+    text-align: start;
 
     span { color: var(--pl-muted); font-size: 12px; }
     &.active, &:hover { background: var(--control-bg); }
@@ -1110,9 +1132,9 @@
   display: block;
   position: absolute;
   top: auto;
-  left: auto;
+  inset-inline-start: auto;
   bottom: 44px;
-  right: 0;
+  inset-inline-end: 0;
   width: 296px;
   margin: 0;
   padding: 6px;
@@ -1161,7 +1183,7 @@
 
 .Parley .pl-heads {
   position: fixed;
-  right: 16px;
+  inset-inline-end: 16px;
   bottom: ~"calc(16px + var(--pl-lift, 0px))";
   display: flex;
   flex-direction: column-reverse;
@@ -1170,7 +1192,7 @@
 
   &.above { bottom: ~"calc(486px + var(--pl-lift, 0px))"; }
 }
-.Parley.docked .pl-heads { right: 316px; }
+.Parley.docked .pl-heads { inset-inline-end: 316px; }
 .Parley .pl-head {
   position: relative;
   border-radius: 50%;
@@ -1178,11 +1200,11 @@
   line-height: 0;
 
   .pl-av, .pl-stack, .pl-room-tile { --s: 50px; }
-  .pl-unread { position: absolute; top: -4px; right: -4px; background: var(--pl-busy); color: #fff; line-height: 20px; }
+  .pl-unread { position: absolute; top: -4px; inset-inline-end: -4px; background: var(--pl-busy); color: #fff; line-height: 20px; }
   .pl-x {
     position: absolute;
     top: -6px;
-    left: -6px;
+    inset-inline-start: -6px;
     width: 20px;
     height: 20px;
     border-radius: 50%;
@@ -1199,7 +1221,7 @@
 }
 .Parley .pl-peek {
   position: fixed;
-  right: 16px;
+  inset-inline-end: 16px;
   bottom: ~"calc(16px + var(--pl-lift, 0px))";
   z-index: 1001;
   display: flex;
@@ -1220,7 +1242,7 @@
    page instead of narrowing it. */
 .Parley.floating .pl-rail {
   top: auto;
-  right: 16px;
+  inset-inline-end: 16px;
   bottom: ~"calc(70px + var(--pl-lift, 0px))";
   width: 340px;
   height: ~"min(620px, calc(100vh - 150px - var(--pl-lift, 0px)))";
@@ -1238,11 +1260,11 @@
 .Parley.floating .pl-heads { display: none; }
 @media (max-width: 819px) {
   .Parley.floating .pl-rail {
-    left: 8px;
-    right: 8px;
+    inset-inline-start: 8px;
+    inset-inline-end: 8px;
     width: auto;
     height: ~"min(70vh, calc(100dvh - 150px - var(--pl-lift, 0px)))";
-    border-left: 1px solid var(--pl-line);
+    border-inline-start: 1px solid var(--pl-line);
   }
 }
 @keyframes pl-pop {
@@ -1278,7 +1300,7 @@
 }
 .Parley .pl-details-slot { display: contents; }
 .Parley .pl-list {
-  border-right: 1px solid var(--pl-line);
+  border-inline-end: 1px solid var(--pl-line);
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -1287,7 +1309,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 12px 6px 16px;
+  padding-block: 14px 6px;
+  padding-inline: 16px 12px;
 
   h2 { margin: 0; font-size: 22px; font-weight: 700; color: var(--heading-color, var(--pl-fg)); }
 }
@@ -1295,8 +1318,8 @@
   position: relative;
   margin: 4px 12px 8px;
 
-  .FormControl { padding-left: 34px; border-radius: 999px; height: 36px; }
-  .icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--pl-faint); font-size: 12px; pointer-events: none; }
+  .FormControl { padding-inline-start: 34px; border-radius: 999px; height: 36px; }
+  .icon { position: absolute; inset-inline-start: 13px; top: 50%; transform: translateY(-50%); color: var(--pl-faint); font-size: 12px; pointer-events: none; }
 }
 .Parley .pl-filters {
   display: flex;
@@ -1332,8 +1355,8 @@
   line-height: 17px;
   font-weight: 700;
 }
-.Parley .pl-count { margin-left: 8px; }
-.Parley .pl-more-filter .pl-dotcount { margin-left: 2px; }
+.Parley .pl-count { margin-inline-start: 8px; }
+.Parley .pl-more-filter .pl-dotcount { margin-inline-start: 2px; }
 .Parley .pl-list-scroll {
   flex: 1;
   overflow-y: auto;
@@ -1367,7 +1390,7 @@
 
   &:hover { background: var(--pl-surface-2); }
   &.active { background: var(--pl-accent-soft); }
-  &.child { padding-left: 28px; }
+  &.child { padding-inline-start: 28px; }
 
   .pl-item-link {
     display: flex;
@@ -1408,7 +1431,7 @@
 .Parley .pl-item.unread .pl-when { color: var(--pl-accent); font-weight: 600; }
 .Parley .pl-item-menu {
   position: absolute;
-  right: 6px;
+  inset-inline-end: 6px;
   top: 50%;
   transform: translateY(-50%);
   display: none;
@@ -1457,7 +1480,7 @@
   border-radius: var(--pl-radius);
   color: var(--pl-accent) !important;
   font-weight: 600;
-  text-align: left;
+  text-align: start;
 
   &:hover { background: var(--pl-surface-2) !important; }
 }
@@ -1494,7 +1517,8 @@
   border-radius: 0;
   box-shadow: none;
 
-  .pl-w-head { padding: 10px 12px 10px 16px; min-height: 64px; }
+  .pl-w-head { padding-block: 10px;
+ padding-inline: 16px 12px; min-height: 64px; }
   .pl-w-head .pl-nm { font-size: 16px; }
   .pl-w-body { padding: 12px 20px 8px; }
   .pl-stackcol { max-width: 66%; }
@@ -1505,7 +1529,7 @@
 /* ── The details column ────────────────────────────────────────────────── */
 
 .Parley .pl-details {
-  border-left: 1px solid var(--pl-line);
+  border-inline-start: 1px solid var(--pl-line);
   overflow-y: auto;
   min-height: 0;
   background: var(--pl-surface);
@@ -1517,7 +1541,7 @@
 
   h3 { margin: 10px 0 2px; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 4px; color: var(--heading-color, var(--pl-fg)); }
   .pl-details-sub { margin: 0; color: var(--pl-muted); font-size: 13px; }
-  .pl-details-close { position: absolute; top: 8px; right: 8px; }
+  .pl-details-close { position: absolute; top: 8px; inset-inline-end: 8px; }
   .Button--link { font-size: 12px; padding: 4px; }
 }
 .Parley .pl-details-face {
@@ -1528,7 +1552,7 @@
 }
 .Parley .pl-photo-edit {
   position: absolute;
-  right: -2px;
+  inset-inline-end: -2px;
   bottom: -2px;
   width: 30px;
   height: 30px;
@@ -1591,7 +1615,7 @@
 
   &:hover { background: var(--pl-surface-2); }
   .pl-member-nm { flex: 1; min-width: 0; font-weight: 600; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .pl-member-role { font-size: 11px; font-weight: 500; color: var(--pl-muted); margin-left: 6px; }
+  .pl-member-role { font-size: 11px; font-weight: 500; color: var(--pl-muted); margin-inline-start: 6px; }
 }
 .Parley .pl-leave { margin-top: 10px; color: var(--control-danger-color, var(--pl-busy)); }
 .Parley .pl-shared { padding: 8px 12px 16px; }
@@ -1633,7 +1657,7 @@
   gap: 10px;
   width: 100%;
   padding: 6px 4px !important;
-  text-align: left;
+  text-align: start;
   border-radius: var(--pl-radius);
 
   &:hover { background: var(--pl-surface-2) !important; }
@@ -1660,7 +1684,7 @@
   padding: 6px 8px;
   border-radius: var(--pl-radius);
 
-  &.reported { background: var(--pl-surface-2); border-left: 3px solid var(--pl-busy); }
+  &.reported { background: var(--pl-surface-2); border-inline-start: 3px solid var(--pl-busy); }
   .pl-when { font-size: 11px; color: var(--pl-faint); }
 }
 
@@ -1685,7 +1709,8 @@
     gap: 6px;
     background: var(--control-bg);
     border-radius: 999px;
-    padding: 2px 4px 2px 2px;
+    padding-block: 2px;
+    padding-inline: 2px 4px;
     font-size: 13px;
     font-weight: 600;
 
@@ -1707,7 +1732,7 @@
       border: 0;
       background: none;
       border-radius: var(--border-radius);
-      text-align: left;
+      text-align: start;
       color: var(--text-color);
       cursor: pointer;
 
@@ -1745,7 +1770,7 @@
     .pl-details {
       position: absolute;
       top: 0;
-      right: 0;
+      inset-inline-end: 0;
       bottom: 0;
       width: 340px;
       max-width: 100%;
@@ -1762,7 +1787,7 @@
 
     &.has-selected .pl-list { display: none; }
     &:not(.has-selected) .pl-chat { display: none; }
-    .pl-list { border-right: 0; }
+    .pl-list { border-inline-end: 0; }
     .pl-details { position: absolute; inset: 0; width: 100%; z-index: 5; box-shadow: none; }
   }
   .Parley .pl-win.page .pl-back { display: inline-grid; }
@@ -1771,16 +1796,16 @@
   .Parley .pl-rail { box-shadow: var(--pl-shadow); }
 }
 @media (max-width: 819px) {
-  .Parley .pl-rail { width: 100%; border-left: 0; }
+  .Parley .pl-rail { width: 100%; border-inline-start: 0; }
   /* A conversation fills the phone; the pill would sit on its composer. */
   .Parley.has-window .pl-peek, .Parley.has-window .pl-heads { display: none; }
   /* Above a bottom bar, and while typing, above the keyboard (Parley.keyboard). */
-  .Parley .pl-dock { right: 0; left: 0; top: 0; bottom: ~"calc(var(--parley-bar, 0px) + var(--parley-kb, 0px))"; align-items: stretch; }
+  .Parley .pl-dock { inset-inline-end: 0; inset-inline-start: 0; top: 0; bottom: ~"calc(var(--parley-bar, 0px) + var(--parley-kb, 0px))"; align-items: stretch; }
   .Parley .pl-dock:empty { display: none; }
   .Parley .pl-win { display: none; width: 100%; height: 100%; border-radius: 0; border: 0; }
   .Parley .pl-win:last-child { display: flex; }
   .Parley .pl-win.min { display: none; }
-  .Parley .pl-heads { right: 14px; }
+  .Parley .pl-heads { inset-inline-end: 14px; }
 
   /* The messages page: two screens, the list or the conversation, each the
      full width; the details column opens over the conversation. */
@@ -1796,8 +1821,8 @@
        conversation away from what is being typed. */
     position: fixed;
     top: var(--parley-top, var(--header-height-phone, 46px));
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     bottom: ~"calc(var(--parley-bar, 0px) + var(--parley-kb, 0px))";
     height: auto;
     min-height: 0;
@@ -1805,16 +1830,17 @@
 
     &.has-selected .pl-list { display: none; }
     &:not(.has-selected) .pl-chat { display: none; }
-    .pl-list { border-right: 0; }
+    .pl-list { border-inline-end: 0; }
     .pl-details { position: absolute; inset: 0; width: 100%; z-index: 5; box-shadow: none; }
   }
   .Parley .pl-win.page .pl-back { display: inline-grid; }
-  .Parley .pl-win.page .pl-w-head { padding: 6px 6px 6px 4px; min-height: 56px; }
+  .Parley .pl-win.page .pl-w-head { padding-block: 6px;
+ padding-inline: 4px 6px; min-height: 56px; }
   .Parley .pl-win.page .pl-w-body { padding: 10px 10px 6px; }
   .Parley .pl-win.page .pl-stackcol, .Parley .pl-stackcol { max-width: 80%; }
   .Parley .pl-item-menu { display: block; position: static; transform: none; }
   .Parley .pl-item-menu .Dropdown-toggle { box-shadow: none; background: none !important; }
-  .Parley .pl-emoji { width: ~"calc(100vw - 24px)"; right: -40px; }
+  .Parley .pl-emoji { width: ~"calc(100vw - 24px)"; inset-inline-end: -40px; }
   /* Room under the phone's own header and home bar on the messages page. */
   .Parley-inboxPage .App-content { min-height: 0; }
 }

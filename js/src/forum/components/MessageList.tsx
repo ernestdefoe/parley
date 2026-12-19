@@ -705,9 +705,12 @@ class VoicePlayer extends Component<VoicePlayerAttrs> {
 
   seek(e: MouseEvent) {
     const total = Number(this.attrs.seconds) || 0;
-    const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    const bar = e.currentTarget as HTMLElement;
+    const r = bar.getBoundingClientRect();
     const a = this.audio();
-    a.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * total;
+    // The fill grows from the start edge: the right one in a right-to-left forum.
+    const from = getComputedStyle(bar).direction === 'rtl' ? r.right - e.clientX : e.clientX - r.left;
+    a.currentTime = Math.max(0, Math.min(1, from / r.width)) * total;
     this.at = a.currentTime;
   }
 
