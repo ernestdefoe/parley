@@ -9,6 +9,7 @@ import type Mithril from 'mithril';
 import ParleyState from './state';
 import Parley from './components/Parley';
 import api from './api';
+import { pollDelay } from './util';
 import type { ParleyConfig } from './types';
 
 export { default as extend } from './extend';
@@ -138,10 +139,21 @@ app.initializers.add('ernestdefoe-parley', () => {
  * rail. One small request every 30 seconds while the tab is in view.
  */
 function guestHeartbeat() {
-  const beat = () => {
-    if (document.visibilityState !== 'visible') return;
-    api.heartbeat({ place: 'other' });
+  let failures = 0;
+  const tick = () => {
+    const sent =
+      document.visibilityState === 'visible'
+        ? api.heartbeat({ place: 'other' }).then(
+            () => {
+              failures = 0;
+            },
+            // 🚨 Caught: an uncaught 500/502 (a restart) was a page error every 30s.
+            () => {
+              failures++;
+            }
+          )
+        : Promise.resolve();
+    sent.then(() => setTimeout(tick, pollDelay(30000, failures)));
   };
-  beat();
-  setInterval(beat, 30000);
+  tick();
 }

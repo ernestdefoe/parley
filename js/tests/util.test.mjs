@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { initials, linkParts, runPosition, needsDivider, tally, placeFromPath, windowsThatFit } from '../src/forum/util.ts';
+import { initials, linkParts, runPosition, needsDivider, tally, placeFromPath, windowsThatFit, pollDelay, POLL_BACKOFF_CAP } from '../src/forum/util.ts';
 
 const at = (min) => new Date(Date.UTC(2026, 9, 2, 12, min)).toISOString();
 
@@ -77,4 +77,14 @@ test('a logo is white on dark tag colours and dark on light ones', () => {
   assert.equal(readableOn('#F6A800'), '#171b24'); // Sun Belt gold
   assert.equal(readableOn('#019E4F'), '#171b24'); // MAC green is light enough
   assert.equal(readableOn('nonsense'), '#ffffff');
+});
+
+test('a failing poll keeps its pace for one miss, then doubles, capped, and resets', () => {
+  assert.equal(pollDelay(15000, 0), 15000);
+  assert.equal(pollDelay(15000, 1), 15000);
+  assert.equal(pollDelay(15000, 2), 30000);
+  assert.equal(pollDelay(15000, 3), 60000);
+  assert.equal(pollDelay(15000, 5), 240000);
+  assert.equal(pollDelay(15000, 6), POLL_BACKOFF_CAP);
+  assert.equal(pollDelay(15000, 40), POLL_BACKOFF_CAP);
 });

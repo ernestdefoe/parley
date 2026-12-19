@@ -151,3 +151,17 @@ export function readableOn(hex: unknown): string {
   const ink = 0.0107;
   return contrast(L, 1) >= contrast(L, ink) ? '#ffffff' : '#171b24';
 }
+
+/** The longest a failing background poll waits between tries. */
+export const POLL_BACKOFF_CAP = 300000;
+
+/**
+ * How long a background poll waits before its next try. One miss keeps the
+ * normal pace (a blip); from the second in a row the wait doubles each time,
+ * up to the cap, so a forum that is down or restarting is not asked every few
+ * seconds by every open tab. A success resets the count.
+ */
+export function pollDelay(base: number, failures: number, cap = POLL_BACKOFF_CAP): number {
+  if (failures < 2) return base;
+  return Math.min(cap, base * 2 ** (failures - 1));
+}

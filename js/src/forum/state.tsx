@@ -3,12 +3,13 @@ import type User from 'flarum/common/models/User';
 import type Model from 'flarum/common/Model';
 import type RequestError from 'flarum/common/utils/RequestError';
 import api from './api';
-import { placeFromPath, windowsThatFit } from './util';
+import { placeFromPath, pollDelay, windowsThatFit } from './util';
 import type {
   Activity,
   ConvEntry,
   ConversationSummary,
   GroupResponse,
+  HeartbeatResponse,
   Message,
   OnlinePerson,
   ParleyConfig,
@@ -154,6 +155,8 @@ export default class ParleyState {
   presenceStale?: boolean;
   whereKey?: string;
   lastBeatAt?: number;
+  /** Heartbeats that failed in a row (the forum down or restarting); 0 after a success. */
+  beatFailures = 0;
   roomUse?: { id: number; at: number };
   listVersion?: number;
   jumpNext?: { id: number; around: number } | null;
@@ -236,9 +239,11 @@ export default class ParleyState {
     this.beat();
     // The heartbeat also carries unread counts, so it runs faster whenever
     // there is no live socket to deliver messages.
+    // The next wait is chosen once this beat has settled (beat never rejects), so a miss counts at once.
     const tick = () => {
-      this.beat();
-      this.timer = setTimeout(tick, this.socketUp() ? HEARTBEAT : HEARTBEAT_NO_REALTIME);
+      this.beat().then(() => {
+        this.timer = setTimeout(tick, pollDelay(this.socketUp() ? HEARTBEAT : HEARTBEAT_NO_REALTIME, this.beatFailures));
+      });
     };
     this.timer = setTimeout(tick, HEARTBEAT_NO_REALTIME);
     this.poller = setInterval(() => this.pollOpen(), POLL_OPEN);
@@ -341,23 +346,41 @@ export default class ParleyState {
     if (this.isRoom(id)) this.roomUse = { id, at: Date.now() };
   }
 
-  beat() {
+  /**
+   * 🚨 Never rejects. The heartbeat is a background poll: api.heartbeat's
+   * errorHandler only hides the alert, and app.request still rejects, so an
+   * uncaught 500 or 502 (a restart) became a page error on every tick. A miss
+   * is counted instead, and the next tick backs off (pollDelay).
+   */
+  beat(): Promise<void> {
     this.lastBeatAt = Date.now();
-    return api.heartbeat({ status: this.status, ...this.where() }).then((r) => {
-      if (!r || !r.online) return;
-      this.online = r.online;
-      this.followingOffline = r.followingOffline || [];
-      this.more = r.more || 0;
-      this.guests = r.guests || 0;
-      this.rooms = r.rooms || [];
-      this.requests = r.requests || 0;
-      this.quiet = new Set(r.quiet || []);
-      this.loaded = true;
-      // Keep the open conferences' team lists as fresh as the rest.
-      this.expanded.forEach((id) => this.loadChildren(id));
-      this.applyUnread(r.unread || {});
-      m.redraw();
-    });
+    return api.heartbeat({ status: this.status, ...this.where() }).then(
+      (r) => {
+        this.beatFailures = 0;
+        this.applyBeat(r);
+      },
+      // Only the request's own failure: a bug in applyBeat still surfaces.
+      () => {
+        this.beatFailures++;
+      }
+    );
+  }
+
+  /** What a heartbeat answered: who is online, rooms, requests, unread counts. */
+  applyBeat(r: HeartbeatResponse | undefined) {
+    if (!r || !r.online) return;
+    this.online = r.online;
+    this.followingOffline = r.followingOffline || [];
+    this.more = r.more || 0;
+    this.guests = r.guests || 0;
+    this.rooms = r.rooms || [];
+    this.requests = r.requests || 0;
+    this.quiet = new Set(r.quiet || []);
+    this.loaded = true;
+    // Keep the open conferences' team lists as fresh as the rest.
+    this.expanded.forEach((id) => this.loadChildren(id));
+    this.applyUnread(r.unread || {});
+    m.redraw();
   }
 
   /** A new place; tell the list now rather than in 30s. */
@@ -902,20 +925,26 @@ export default class ParleyState {
    * on one already drawn, so without realtime those would never arrive.
    */
   pollOpen() {
-    if (this.socketUp() || document.visibilityState !== 'visible') return;
+    // While the heartbeat is failing the forum is down or restarting: the
+    // heartbeat's backoff probes for its return, these polls wait for it.
+    if (this.socketUp() || document.visibilityState !== 'visible' || this.beatFailures >= 2) return;
     this.open.forEach((id) => {
       const c = this.conv(id);
       if (!c || this.minimised.has(id)) return;
-      api.show(id, { latest: 1 }).then((r) => {
-        if (!r) return;
-        c.summary = { ...r.conversation, lastReadMessageId: Math.max(r.conversation.lastReadMessageId || 0, c.summary.lastReadMessageId || 0) };
-        r.messages.forEach((msg) => {
-          const i = c.messages.findIndex((x) => x.id === msg.id);
-          if (i >= 0) c.messages[i] = msg;
-          else this.received(msg, r.conversation.request);
-        });
-        m.redraw();
-      });
+      api.show(id, { latest: 1 }).then(
+        (r) => {
+          if (!r) return;
+          c.summary = { ...r.conversation, lastReadMessageId: Math.max(r.conversation.lastReadMessageId || 0, c.summary.lastReadMessageId || 0) };
+          r.messages.forEach((msg) => {
+            const i = c.messages.findIndex((x) => x.id === msg.id);
+            if (i >= 0) c.messages[i] = msg;
+            else this.received(msg, r.conversation.request);
+          });
+          m.redraw();
+        },
+        // Only the request's own failure: a missed poll is retried five seconds on.
+        () => {}
+      );
     });
   }
 
